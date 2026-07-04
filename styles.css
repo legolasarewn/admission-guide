@@ -1,0 +1,399 @@
+/* ============================================================
+   福和國中升學管道指南 — 樣式表
+   設計主軸：以「捷運路線圖」的概念呈現升學管道 ——
+   每個管道是一條「線」，在不同月份交會、抵達「高中」這個終點站。
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root {
+  /* 色彩 tokens */
+  --color-bg: #F5F7F5;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E2A26;
+  --color-ink-soft: #4B5B55;
+  --color-line: #DCE3DF;
+  --color-primary: #1F6F5C;
+  --color-primary-soft: #E4F1EC;
+  --color-gold: #C98A2B;
+
+  /* 各管道路線色 */
+  --line-mianshi: #2F6FA5;   /* 免試入學（大免） */
+  --line-youmian: #1F6F5C;   /* 優先免試入學 */
+  --line-qunke: #7A5AA0;     /* 特色招生-專業群科甄審 */
+  --line-yicai: #C1587A;     /* 特色招生-藝才班 */
+  --line-jiyou: #C98A2B;     /* 技優甄審/產業特需 */
+  --line-quyu: #5B6B7A;      /* 學習區完全免試 */
+  --line-wuzhuan: #8A6D3F;   /* 五專入學 */
+
+  /* 字級（行動裝置優先，內文不小於 18px） */
+  --fs-body: 1.125rem;      /* 18px */
+  --fs-small: 1rem;         /* 16px，僅供輔助說明用 */
+  --fs-h1: 2.2rem;
+  --fs-h2: 1.6rem;
+  --fs-h3: 1.3rem;
+  --fs-eyebrow: 0.95rem;
+
+  --radius: 14px;
+  --shadow: 0 2px 14px rgba(30, 42, 38, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.85;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Noto Serif TC', serif;
+  color: var(--color-ink);
+  line-height: 1.4;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: var(--fs-h1); font-weight: 900; }
+h2 { font-size: var(--fs-h2); font-weight: 700; }
+h3 { font-size: var(--fs-h3); font-weight: 700; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--color-primary); }
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 頂部固定導覽 ---------- */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 247, 245, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.topnav-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  scrollbar-width: thin;
+}
+
+.topnav-scroll::-webkit-scrollbar { height: 4px; }
+
+.topnav a {
+  flex: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  white-space: nowrap;
+}
+
+.topnav a:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 44px 0 28px;
+}
+
+.hero .eyebrow {
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.hero p.lede {
+  font-size: 1.2rem;
+  color: var(--color-ink-soft);
+  max-width: 60ch;
+}
+
+/* ---------- 路線圖（時間軸）---------- */
+.routemap {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 20px 20px;
+  margin: 28px 0 40px;
+  overflow-x: auto;
+}
+
+.routemap h2 { font-size: 1.15rem; margin-bottom: 4px; }
+.routemap .routemap-sub {
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+  margin-bottom: 18px;
+}
+
+.routemap-scale {
+  min-width: 640px;
+  display: grid;
+  grid-template-columns: 128px repeat(12, 1fr);
+  align-items: center;
+  column-gap: 2px;
+  font-size: 0.82rem;
+  color: var(--color-ink-soft);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--color-line);
+  margin-bottom: 10px;
+}
+
+.routemap-scale span { text-align: center; }
+.routemap-scale span:first-child { text-align: left; }
+
+.routemap-row {
+  min-width: 640px;
+  display: grid;
+  grid-template-columns: 128px repeat(12, 1fr);
+  align-items: center;
+  column-gap: 2px;
+  padding: 9px 0;
+}
+
+.routemap-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding-right: 8px;
+}
+
+.routemap-track {
+  grid-column: 2 / span 12;
+  position: relative;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, var(--color-line) 0 1px, transparent 1px 8.33%);
+  border-radius: 999px;
+}
+
+.routemap-bar {
+  position: absolute;
+  top: 3px;
+  height: 12px;
+  border-radius: 999px;
+  opacity: 0.9;
+}
+
+.routemap-dest {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-line);
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 快速比較表 ---------- */
+.compare-wrap {
+  overflow-x: auto;
+  margin: 20px 0 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: 0.98rem;
+  min-width: 640px;
+}
+
+table.compare th, table.compare td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+table.compare th {
+  background: var(--color-primary-soft);
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+table.compare tr:last-child td { border-bottom: none; }
+
+/* ---------- 管道卡片（accordion）---------- */
+.pathway {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-left: 6px solid var(--line-color, var(--color-primary));
+  scroll-margin-top: 70px;
+}
+
+.pathway-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 20px 22px;
+  cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.pathway-toggle .ptitle {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.pathway-toggle .psummary {
+  display: block;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-ink-soft);
+  margin-top: 4px;
+}
+
+.pathway-toggle .chevron {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: transform 0.25s ease;
+}
+
+.pathway[open] .chevron { transform: rotate(45deg); }
+
+.pathway-body {
+  padding: 0 22px 24px;
+}
+
+.pathway-body section {
+  margin-bottom: 18px;
+}
+
+.pathway-body h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--line-color, var(--color-primary));
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pathway-body ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.pathway-body li { margin-bottom: 4px; }
+
+.note-box {
+  background: var(--color-primary-soft);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.98rem;
+  color: var(--color-ink);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--line-color, var(--color-primary));
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+/* ---------- FAQ ---------- */
+.faq-item {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
+
+.faq-item h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+
+/* ---------- 區塊間距 & footer ---------- */
+.section {
+  margin: 52px 0;
+}
+
+.section-head {
+  margin-bottom: 20px;
+}
+
+.section-head .eyebrow {
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.06em;
+}
+
+.disclaimer {
+  font-size: 0.92rem;
+  color: var(--color-ink-soft);
+  background: var(--color-primary-soft);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 10px 0 40px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px 60px;
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+}
+
+/* ---------- 手機適配 ---------- */
+@media (max-width: 600px) {
+  :root {
+    --fs-h1: 1.7rem;
+    --fs-h2: 1.35rem;
+  }
+  .hero { padding: 32px 0 20px; }
+  .pathway-toggle { padding: 16px 16px; }
+  .pathway-body { padding: 0 16px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
